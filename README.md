@@ -1,5 +1,9 @@
 # skills
 
+<p align="center">
+  <img src="assets/kamal-claude-crab.png" alt="A navigator sighting the Claude crab as their guiding star through a kamal" width="560">
+</p>
+
 My Claude Code skills, installable as plugins with `/plugin`. Each skill is a
 plugin under `plugins/`, and `.claude-plugin/marketplace.json` is the catalog
 that lists them. Right now there's one: `kamal-deploy`, which helps Claude
