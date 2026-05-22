@@ -6,6 +6,37 @@ that lists them. Right now there's one: `kamal-deploy`, which helps Claude
 deploy apps with [Kamal](https://kamal-deploy.org), Basecamp's zero-downtime
 Docker deploy tool.
 
+## Install
+
+Once the repo is on GitHub:
+
+```
+/plugin marketplace add meerzulee/skills
+/plugin install kamal-deploy@skills
+```
+
+You usually won't invoke it by hand. Ask Claude to "deploy this with Kamal" or
+"set up config/deploy.yml" and it loads on its own. If you want to run it
+explicitly, the plugin form is `/kamal-deploy:kamal-deploy`.
+
+## Try it locally first
+
+No GitHub needed. From this directory:
+
+```
+/plugin marketplace add ./
+/plugin install kamal-deploy@skills
+```
+
+Ask Claude "help me set up a kamal deploy" and check that the skill loads. If it
+doesn't, the description in SKILL.md needs sharper trigger wording.
+
+Validate the manifests from a terminal:
+
+```
+claude plugin validate ./plugins/kamal-deploy --strict
+```
+
 ## Layout
 
 ```
@@ -38,37 +69,6 @@ skills/
 
 SKILL.md is short and loads whenever the skill triggers. The files under
 references/ load only when Claude needs them, so they cost nothing until used.
-
-## Install
-
-Once the repo is on GitHub:
-
-```
-/plugin marketplace add meerzulee/skills
-/plugin install kamal-deploy@skills
-```
-
-You usually won't invoke it by hand. Ask Claude to "deploy this with Kamal" or
-"set up config/deploy.yml" and it loads on its own. If you want to run it
-explicitly, the plugin form is `/kamal-deploy:kamal-deploy`.
-
-## Try it locally first
-
-No GitHub needed. From this directory:
-
-```
-/plugin marketplace add ./
-/plugin install kamal-deploy@skills
-```
-
-Ask Claude "help me set up a kamal deploy" and check that the skill loads. If it
-doesn't, the description in SKILL.md needs sharper trigger wording.
-
-Validate the manifests from a terminal:
-
-```
-claude plugin validate ./plugins/kamal-deploy --strict
-```
 
 ## Use it without the marketplace
 
