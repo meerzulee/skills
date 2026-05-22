@@ -1,0 +1,20 @@
+# Starter Dockerfile for a Python web app (gunicorn/uvicorn).
+# Copy to the repo root as `Dockerfile` and adjust the lines marked CHANGE.
+# Contract: bind 0.0.0.0:<PORT>, and proxy.app_port must match the port below.
+
+ARG PYTHON_VERSION=3.12
+FROM python:${PYTHON_VERSION}-slim AS build
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1
+COPY requirements.txt ./               # CHANGE if you use pyproject/poetry/uv
+RUN pip install --prefix=/install -r requirements.txt
+
+FROM python:${PYTHON_VERSION}-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1
+COPY --from=build /install /usr/local
+COPY . .
+RUN useradd -r -u 1000 app && chown -R app /app
+USER app
+EXPOSE 8000                            # CHANGE to your port; set proxy.app_port to the same
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:app"]   # CHANGE to your app entrypoint

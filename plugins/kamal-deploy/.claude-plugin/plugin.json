@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "kamal-deploy",
+  "displayName": "Kamal Deploy",
+  "version": "0.1.0",
+  "description": "Skill for deploying and operating containerized apps with Kamal 2.x (built against Kamal 2.11.0): config/deploy.yml, secrets, kamal-proxy, accessories, hooks, and the full kamal CLI.",
+  "author": {
+    "name": "Meerzulee"
+  },
+  "homepage": "https://kamal-deploy.org",
+  "repository": "https://github.com/basecamp/kamal",
+  "license": "MIT",
+  "keywords": ["kamal", "deploy", "docker", "devops", "ci-cd", "rails", "kamal-proxy"]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "skills",
+  "owner": {
+    "name": "Meerzulee",
+    "email": "17146298+meerzulee@users.noreply.github.com"
+  },
+  "description": "Meerzulee's Claude Code skills.",
+  "plugins": [
+    {
+      "name": "kamal-deploy",
+      "source": "./plugins/kamal-deploy",
+      "description": "Deploy and operate containerized apps with Kamal 2.x: config/deploy.yml, secrets, kamal-proxy, accessories, hooks, and the kamal CLI.",
+      "category": "devops",
+      "keywords": ["kamal", "deploy", "docker", "devops", "rails"]
+    }
+  ]
+}

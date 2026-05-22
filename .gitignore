@@ -1,0 +1,11 @@
+# Downloaded Kamal source — reference material used to author the skill,
+# NOT part of the published marketplace/plugin. Do not commit.
+/kamal/
+
+# skills-npm symlinks (only relevant if you adopt the npm distribution path)
+skills/npm-*
+
+# OS / editor cruft
+.DS_Store
+*.log
+node_modules/

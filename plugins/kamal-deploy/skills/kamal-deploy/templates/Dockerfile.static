@@ -1,0 +1,17 @@
+# Starter Dockerfile for a static site / SPA build served by Caddy inside the
+# container. kamal-proxy still fronts this for host routing and SSL.
+# Copy to the repo root as `Dockerfile` and adjust the build stage (CHANGE).
+# proxy.app_port defaults to 80, so you can leave it unset in config/deploy.yml.
+
+ARG NODE_VERSION=22
+FROM node:${NODE_VERSION}-slim AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build                      # CHANGE: must produce dist/ (or edit the path below)
+
+FROM caddy:2-alpine
+COPY --from=build /app/dist /srv       # CHANGE dist/ to your build output dir
+EXPOSE 80
+CMD ["caddy", "file-server", "--root", "/srv", "--listen", ":80"]
